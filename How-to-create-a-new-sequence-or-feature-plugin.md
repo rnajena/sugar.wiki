@@ -1,38 +1,37 @@
-## Create a sequence plugin within sugar
+## Create a sequence plugin in the sugar package
 
-First, have a look at other plugins in the `sugar/_io` folder.
+First, take a look at other plugins in the `sugar/_io` folder.
 
 1. Fork the repository to your account and create a new branch
 2. Create a new module or package inside the `sugar/_io` folder, e.g. `myseq.py`.
-3. Use the following template to provide reading and/or writing functionality for your format:
+3. Use the following template to provide read and/or write functionality for your format:
 ```
 """
 My Fancy Seq Plugin
 
-This is an example sequence file format. The layout is the following:
+This is an example sequence file format. The layout is as follows:
 #MyFancySeqFormat
 seq1 AAATTGGGCCC
 seq2 ATGGCT
 """
 
-# To add read support you have to either define an iter_ or read function or both.
-# To add write support you have to either define an append or write function or both.
-
+# To add read support you must define either an iter_ or read function, or both.
+# To add write support you must define either an append or write function, or both.
 
 from sugar import BioBasket, BioSeq
 from sugar._io.util import _add_fmt_doc
 
-# Use the following flag to indicate, that your file format is not text-based,
-# but binary-based, the passed file handlers will have been opened in binary mode.
+# Use the following flag to indicate, that your file format is binary rather than text-based,
+# the passed file handlers will be opened in binary mode.
 #binary_fmt = True
 
-# optional, filename extensions for automatic discovery of file format
+# optional, filename extensions for automatic detection of file format
 # when writing
 filename_extensions = ['mfseq']
 
 def is_format(f, **kw):
     """
-    Function is optional, used for auto-discovery of format when reading
+    Function is optional, used for auto-detection of format when reading
 
     It should return True if the format is detected,
     otherwise it may raise any exception or return False.
@@ -40,7 +39,7 @@ def is_format(f, **kw):
     content = f.read(50)
     return content.strip().lower().startswith('#myfancyseqformat')
 
-# The function decorators are used to automatically append a warning
+# The function decorators are used to automatically add a warning
 # to the docstring, that this function should be called via the main
 # iter_ or read functions.
 @_add_fmt_doc('read')
@@ -87,23 +86,31 @@ def write(seqs, f, **kw):
 myfancyseqfmt = "sugar._io.myfancyseqfmt"
 ```
 6. Write some tests in a new file `sugar/tests/test_io_myfancyseqplugin.py`.
-7. Re-Install your branch of sugar and check that everything is working, also run the tests
+7. Re-Install your branch of sugar and check that everything is working:
 ```
 from sugar import read
 seqs = read('example.mfseq')
 print(seqs)
 ```
-8. Crete a pull request to get your plugin into the main repository.
+Run the tests.
+8. Create a pull request to get your plugin into the main repository.
 
-## Create a sequence plugin which can be used within sugar, but is located in an external package
+## Create a sequence plugin that can be used with sugar, but is in an external package
 
-Create your own package by following only steps 3 and 5 above. When your package is installed you can still read seq files with the commands given in point 7.
+Create your own package by following only step 3 above. Register the plugin in the `pyproject.toml` of your own project:
 
-## Create a features plugin within sugar or in an external package
+```
+[project.entry-points."sugar.io"]
+myfancyseqfmt = "mypackage.myfancyseqfmt"
+```
+
+When your package is installed you can still read seq files using the commands in point 7 above.
+
+## Create a features plugin in the sugar package or in an external package
 
 This is analogous to the sequence plugin. It can even be located in the same file as the sequence plugin. 
 
-Use the following variables and function definitions instead:
+Instead, use the following variables and function definitions:
 
 ```
 from sugar.core.fts import FeatureList, Location, Feature
