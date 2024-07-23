@@ -118,10 +118,11 @@ from sugar._io.util import _add_fmt_doc
 
 #binary_fmt_fts
 filename_extensions_fts
-def is_format_fts(f, **kw)
+def is_format_fts(f, **kw):
+    ...
 
 @_add_fmt_doc('read_fts')
-def read_fts(f, **kw)
+def read_fts(f, **kw):
     ...
     return FeatureList(fts)
 
