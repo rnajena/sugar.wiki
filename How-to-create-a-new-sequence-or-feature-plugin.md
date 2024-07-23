@@ -28,7 +28,7 @@ from sugar._io.util import _add_fmt_doc
 
 # optional, filename extensions for automatic discovery of file format
 # when writing
-filename_extensions = ['mfseq']  
+filename_extensions = ['mfseq']
 
 def is_format(f, **kw):
     """
@@ -43,7 +43,7 @@ def is_format(f, **kw):
 # The function decorators are used to automatically append a warning
 # to the docstring, that this function should be called via the main
 # iter_ or read functions.
-@_add_fmt_doc('read')  
+@_add_fmt_doc('read')
 def iter_(f, optional_argument=None):
     """
     The iter_ function expects a file handler and has to yield BioSeq opjects.
@@ -61,23 +61,24 @@ def read(f, **kw):
     The read function expects a file handler and has to return a BioBasket object
     """
     # We are lazy here and reuse iter_
-    return BioBasket(list(iter_(f, **kw))])
+    return BioBasket(list(iter_(f, **kw)))
 
 @_add_fmt_doc('write')
-def append(seq, f):
+def append(seq, f, **kw):
     """
     Write a single seq to file handler
     """
     f.write(f'{seq.id} {seq.data}\n')
 
 @_add_fmt_doc('write')
-def append(seqs, f):
+def write(seqs, f, **kw):
     """
     Write a BioBasket object to file handler
     """
     f.write('#MyFancySeqFormat 3.14159\n')
     for seq in seqs:
-        f.write(f'{seq.id} {seq.data}\n')
+        # be lazy again
+        append(seq, f, **kw)
 ```
 4. Add your plugin to the `FMTS` list in `sugar/_io/util.py`
 5. Register the plugin in the `pyproject.toml` file:
