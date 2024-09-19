@@ -2,9 +2,9 @@
 
 First, take a look at other plugins in the `sugar/_io` folder.
 
-1. Fork the repository to your account and create a new branch
-2. Create a new module or package inside the `sugar/_io` folder, e.g. `myseq.py`.
-3. Use the following template to provide read and/or write functionality for your format:
+  1. Fork the repository to your account and create a new branch
+  2. Create a new module or package inside the `sugar/_io` folder, e.g. `myseq.py`.
+  3. Use the following template to provide read and/or write functionality for your format:
 ```
 """
 My Fancy Seq Plugin
@@ -79,21 +79,21 @@ def write(seqs, f, **kw):
         # be lazy again
         append(seq, f, **kw)
 ```
-4. Add your plugin to the `FMTS` list in `sugar/_io/util.py`
-5. Register the plugin in the `pyproject.toml` file:
+  4. Add your plugin to the `FMTS` list in `sugar/_io/util.py`
+  5. Register the plugin in the `pyproject.toml` file:
 ```
 [project.entry-points."sugar.io"]
 myfancyseqfmt = "sugar._io.myfancyseqfmt"
 ```
-6. Write some tests in a new file `sugar/tests/test_io_myfancyseqplugin.py`.
-7. Re-Install your branch of sugar and check that everything is working:
+  6. Write some tests in a new file `sugar/tests/test_io_myfancyseqplugin.py`.
+  7. Re-Install your branch of sugar and check that everything is working:
 ```
 from sugar import read
 seqs = read('example.mfseq')
 print(seqs)
 ```
-Run the tests.
-8. Create a pull request to get your plugin into the main repository.
+  8. Run your tests.
+  9. Create a pull request to get your plugin into the main repository.
 
 ## Create a sequence plugin that can be used with sugar, but is in an external package
 
