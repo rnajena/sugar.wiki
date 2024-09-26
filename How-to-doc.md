@@ -3,3 +3,16 @@ Just create a doc strings for each function, method, class and module or contrib
 If you write a new module, please include it in the API documentation: Add a corresponding RST file in the `docs/src` folder and reference the new module in the RST file of the parent module.
 
 Check your documentation by building it locally, look out for new reference errors.
+
+## Build the documentation locally
+
+The documentation is hosted at ReadTheDocs and build automatically on every push to GitHub. 
+
+To build the documentation locally:
+
+1. Install the Python packages `sphinx` and `furo`
+2. Clone the sugar repository
+3. Install sugar, i.e. in editable mode `cd sugar; pip install --no-deps -e .`
+4. Change to the `docs` directory
+5. Build the documentation `sphinx-build -anE -c . src _build`
+6. The documentation is now located in the `docs/_build` directory
