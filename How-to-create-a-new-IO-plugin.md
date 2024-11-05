@@ -1,9 +1,11 @@
 ## Create a sequence plugin in the sugar package
 
+Let's assume you want to create an IO plugin for the sequence format *fancy*.
+
 First, take a look at other plugins in the `sugar/_io` folder.
 
   1. Fork the repository to your account and create a new branch
-  2. Create a new module or package inside the `sugar/_io` folder, e.g. `myseq.py`.
+  2. Create a new module or package inside the `sugar/_io` folder, e.g. `fancymodule.py`.
   3. Use the following template to provide read and/or write functionality for your format:
 ```
 """
@@ -15,8 +17,8 @@ seq1 AAATTGGGCCC
 seq2 ATGGCT
 """
 
-# To add read support you must define either an iter_ or read function, or both.
-# To add write support you must define either an append or write function, or both.
+# To add read support you must define either an iter_fancy or read_fancy function, or both.
+# To add write support you must define either an append_fancy or write_fancy function, or both.
 
 from sugar import BioBasket, BioSeq
 from sugar._io.util import _add_fmt_doc
@@ -27,9 +29,9 @@ from sugar._io.util import _add_fmt_doc
 
 # optional, filename extensions for automatic detection of file format
 # when writing
-filename_extensions = ['mfseq']
+filename_extensions = ['fancy']
 
-def is_format(f, **kw):
+def is_fancy(f, **kw):
     """
     Function is optional, used for auto-detection of format when reading
 
@@ -43,9 +45,9 @@ def is_format(f, **kw):
 # to the docstring, that this function should be called via the main
 # iter_ or read functions.
 @_add_fmt_doc('read')
-def iter_(f, optional_argument=None):
+def iter_fancy(f, optional_argument=None):
     """
-    The iter_ function expects a file handler and has to yield BioSeq opjects.
+    The iter_fancy function expects a file handler and has to yield BioSeq objects.
 
     You can define optional arguments.
     """
@@ -55,41 +57,41 @@ def iter_(f, optional_argument=None):
             yield BioSeq(data, id=seqid)
 
 @_add_fmt_doc('read')
-def read(f, **kw):
+def read_fancy(f, **kw):
     """
-    The read function expects a file handler and has to return a BioBasket object
+    The read_fancy function expects a file handler and has to return a BioBasket object
     """
-    # We are lazy here and reuse iter_
-    return BioBasket(list(iter_(f, **kw)))
+    # We are lazy here and reuse iter_fancy
+    return BioBasket(list(iter_fancy(f, **kw)))
 
 @_add_fmt_doc('write')
-def append(seq, f, **kw):
+def append_fancy(seq, f, **kw):
     """
     Write a single seq to file handler
     """
     f.write(f'{seq.id} {seq.data}\n')
 
 @_add_fmt_doc('write')
-def write(seqs, f, **kw):
+def write_fancy(seqs, f, **kw):
     """
     Write a BioBasket object to file handler
     """
     f.write('#MyFancySeqFormat 3.14159\n')
     for seq in seqs:
         # be lazy again
-        append(seq, f, **kw)
+        append_fancy(seq, f, **kw)
 ```
   4. Add your plugin to the `FMTS` list in `sugar/_io/util.py`
   5. Register the plugin in the `pyproject.toml` file:
 ```
 [project.entry-points."sugar.io"]
-myfancyseqfmt = "sugar._io.myfancyseqfmt"
+fancy = "sugar._io.fancymodule"
 ```
-  6. Write some tests in a new file `sugar/tests/test_io_myfancyseqplugin.py`.
+  6. Write some tests in a new file `sugar/tests/test_io_fancy.py`.
   7. Re-Install your branch of sugar and check that everything is working:
 ```
 from sugar import read
-seqs = read('example.mfseq')
+seqs = read('example.fancy')
 print(seqs)
 ```
   8. Run your tests.
@@ -101,7 +103,7 @@ Create your own package by following only step 3 above. Register the plugin in t
 
 ```
 [project.entry-points."sugar.io"]
-myfancyseqfmt = "mypackage.myfancyseqfmt"
+fancy = "myfancypackage.fancymodule"
 ```
 
 When your package is installed you can still read seq files using the commands in point 7 above.
@@ -118,16 +120,16 @@ from sugar._io.util import _add_fmt_doc
 
 #binary_fmt_fts
 filename_extensions_fts
-def is_format_fts(f, **kw):
+def is_fts_fancy(f, **kw):
     ...
 
 @_add_fmt_doc('read_fts')
-def read_fts(f, **kw):
+def read_fts_fancy(f, **kw):
     ...
     return FeatureList(fts)
 
 @_add_fmt_doc('write_fts')
-def write_fts(fts, f, **kw):
+def write_fts_fancy(fts, f, **kw):
     f.write(...)
 ```
 
