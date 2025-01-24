@@ -10,9 +10,9 @@ The documentation is hosted at ReadTheDocs and build automatically on every push
 
 To build the documentation locally:
 
-1. Install the Python packages `sphinx` and `furo`
+1. Additionally, install the Python packages `sphinx`, `furo` and `sphinx_autorun`
 2. Clone the sugar repository
-3. Install sugar, i.e. in editable mode `cd sugar; pip install --no-deps -e .`
+3. Install sugar, i.e. in editable mode `cd sugar; pip install -e .`
 4. Change to the `docs` directory
-5. Build the documentation `sphinx-build -anE -c . src _build`
+5. Build the documentation `sphinx-build -anE . _build`
 6. The documentation is now located in the `docs/_build` directory
